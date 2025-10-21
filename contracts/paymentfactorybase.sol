@@ -91,7 +91,7 @@ abstract contract paymentfactorybase is ReentrancyGuard, ipaymentfactory {
     // _balance: internal view, token==address(0) => native
     // ------------------------
     function _balance(bytes32 salt, address token) internal view returns (uint256) {
-        address child = children[salt];
+        address child = _computeaddress(salt);
         require(child != address(0), "base: no child");
 
         if (token == address(0)) {

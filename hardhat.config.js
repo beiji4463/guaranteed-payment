@@ -1,6 +1,13 @@
 require("@nomicfoundation/hardhat-toolbox");
 require("dotenv").config();
-require("@nomicfoundation/hardhat-verify");
+
+const {
+  MAINNET_RPC_URL,
+  SEPOLIA_RPC_URL,
+  PRIVATE_KEY,
+  ETHERSCAN_API_KEY,
+  ETHERSCAN_API_KEY_SEPOLIA,
+} = process.env;
 
 /** @type import('hardhat/config').HardhatUserConfig */
 module.exports = {
@@ -10,13 +17,17 @@ module.exports = {
     localhost: {
       url: "http://127.0.0.1:8545",
       chainId: 31337,
+    },    
+    mainnet: {
+      url: MAINNET_RPC_URL,
+      accounts: [PRIVATE_KEY],
     },
     sepolia: {
-      url: process.env.RPC_URL,
-      accounts: process.env.PRIVATE_KEY ? [process.env.PRIVATE_KEY] : [],
-    }
+      url: SEPOLIA_RPC_URL,
+      accounts: [PRIVATE_KEY],
+    },
   },
   etherscan: {
-    apiKey: process.env.ETHERSCAN_API_KEY,
+    apiKey: ETHERSCAN_API_KEY,
   },
 };
