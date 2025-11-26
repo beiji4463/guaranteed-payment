@@ -50,13 +50,6 @@ abstract contract paymentfactorybase is ReentrancyGuard, ipaymentfactory {
     }
 
     // ------------------------
-    // internal getter helper
-    // ------------------------
-    function _getchild(bytes32 salt) internal view returns (address) {
-        return children[salt];
-    }
-
-    // ------------------------
     // _deploychild: internal create2 deploy
     // - returns deployed address
     // ------------------------
@@ -123,14 +116,14 @@ abstract contract paymentfactorybase is ReentrancyGuard, ipaymentfactory {
 
         require(bal > 0, "base: empty");
 
-        // 调用 child.withdraw(treasury, bal, token)
-        (bool ok, ) = child.call(abi.encodeWithSignature("withdraw(address,uint256,address)", treasury, bal, token));
-        require(ok, "base: child withdraw failed");
-
         withdrawn_amount[salt][token] += bal;
 
         // emit base-level event
         emit withdrawn(salt, target_amount[salt], withdrawn_amount[salt][token], token);
+
+        // 调用 child.withdraw(treasury, bal, token)
+        (bool ok, ) = child.call(abi.encodeWithSignature("withdraw(address,uint256,address)", treasury, bal, token));
+        require(ok, "base: child withdraw failed");
 
         return bal;
     }

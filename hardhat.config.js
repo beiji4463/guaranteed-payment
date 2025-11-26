@@ -6,12 +6,17 @@ const {
   SEPOLIA_RPC_URL,
   PRIVATE_KEY,
   ETHERSCAN_API_KEY,
-  ETHERSCAN_API_KEY_SEPOLIA,
 } = process.env;
 
 /** @type import('hardhat/config').HardhatUserConfig */
 module.exports = {
-  solidity: "0.8.28",
+  solidity: {
+    compilers: [
+      {
+        version: "0.8.28",
+      }
+    ]
+  },
   networks: {
     hardhat: {}, 
     localhost: {
