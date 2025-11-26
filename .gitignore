@@ -5,6 +5,9 @@ node_modules
 /cache
 /artifacts
 
+# Hardhat deployments
+/deployments
+
 # TypeChain files
 /typechain
 /typechain-types
